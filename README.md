@@ -26,13 +26,17 @@ Every push to `main` deploys again on its own.
 
 ```
 src/
-  app/              layout, page, global styles (design tokens live in globals.css)
-  content/site.ts   all text, links and numbers
-  components/
-    sections/       nav, hero, experience, projects, stack, education, contact, footer
-    visuals/        trace console, project card visuals, brand icons
-    ui/             shadcn/ui button and badge
-  lib/              gsap setup, cn() helper
+  app/              layout, page, global styles (colours and fonts live in globals.css)
+  content/site.ts   all text, links, numbers, terminal lines, stack elements
+  components/site/
+    boot-screen     start-up screen (once per visit, any key skips)
+    terminal        the hero terminal and its commands
+    command-palette Ctrl/Cmd + K
+    experience      git log of jobs, education, research
+    request-lab     "send a request" mini-game
+    job-queue       Chronos-style worker queue mini-game
+    projects, stack, contact, footer
+    bots, hud, game wandering bots, bottom bar, achievements
 ```
 
-Motion respects `prefers-reduced-motion`: everything shows in its final state with no animation.
+Motion respects `prefers-reduced-motion`.
