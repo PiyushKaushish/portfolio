@@ -17,13 +17,15 @@ export const site = {
     linkedin: { url: "https://linkedin.com/in/piyushkaushish", label: "/in/piyushkaushish" },
     resume: "/resume.pdf",
   },
-  marquee: ["Python", "Go", "Java", "REST APIs", "Microservices", "LangGraph", "PostgreSQL", "AWS"],
+  marquee: ["Python", "Go", "Kafka", "Elasticsearch", "Airflow", "Microservices", "REST APIs", "LangGraph"],
 
   boot: [
     { k: "go", v: "go1.22 runtime loaded", s: "ok" },
     { k: "py", v: "python3 · 12 venvs, 0 conflicts", s: "ok" },
     { k: "api", v: "consent-service listening :8080", s: "ok" },
     { k: "db", v: "postgres · mongo · redis", s: "ok" },
+    { k: "es", v: "elasticsearch · 30M docs indexed", s: "ok" },
+    { k: "kfk", v: "kafka consumers in sync", s: "ok" },
     { k: "llm", v: "IDFC Coder warming up", s: "ok", tone: "green" },
     { k: "net", v: "github · linkedin · email", s: "up", tone: "green" },
     { k: "boot", v: "handing over to visitor@prod", s: "", tone: "orange" },
@@ -31,19 +33,20 @@ export const site = {
 
   terminal: {
     intro: [
-      { t: "$ curl -s https://piyush.dev/health", tone: "ink" },
-      { t: '{ "status": "ok", "uptime": "99.98%", "coffee": "sufficient" }', tone: "mute" },
-      { t: "✓ consent-service: healthy · p95 41ms", tone: "green" },
-      { t: "✓ 10,000+ consent requests handled today", tone: "green" },
+      { t: "$ ssh visitor@piyush.dev", tone: "ink" },
+      { t: "connected. backend engineer @ IDFC FIRST Bank", tone: "mute" },
+      { t: "✓ 10,000+ consent requests a day through my AA integrations", tone: "green" },
+      { t: "✓ 30M transactions indexed into Elasticsearch", tone: "green" },
+      { t: "✓ FIU side of Sahamati AA interoperability: live", tone: "green" },
       { t: "type 'help', press Ctrl+K, or click a bot.", tone: "orange" },
     ],
-    chips: ["help", "whoami", "curl /consents", "ls projects", "hire", "matrix", "sudo rm -rf /"],
+    chips: ["help", "whoami", "curl /iop/Consent", "ls projects", "hire", "matrix", "sudo rm -rf /"],
   },
 
   stats: [
     { value: "10,000+", label: "consent requests a day through my integrations", color: "green" },
-    { value: "35%", label: "less end-to-end processing time", color: "blue" },
-    { value: "25%", label: "fewer failed consent requests", color: "purple" },
+    { value: "30M", label: "transactions (3 crore) ingested into Elasticsearch", color: "blue" },
+    { value: "35%", label: "less end-to-end consent processing time", color: "purple" },
     { value: "+18%", label: "3D pose accuracy in my published research", color: "orange" },
   ],
 
@@ -54,15 +57,40 @@ export const site = {
       title: "Application Engineer @ IDFC FIRST Bank",
       when: "Jul 2025 – present",
       where: "Chennai",
-      summary: "Consent platform for the RBI Account Aggregator system, plus an AI assistant for engineers.",
+      summary:
+        "Consent and data platform for the RBI Account Aggregator system, data pipelines, CI/CD, and an AI assistant for engineers.",
       open: true,
       hunks: [
+        {
+          name: "AA interoperability · FIU side",
+          lines: [
+            "Implemented the FIU side of Sahamati's AA Interoperability (IOP) ecosystem",
+            "The bank can now reach customers whose Account Aggregator it isn't directly connected to, through a Connected-AA",
+            "Signed, end-to-end encrypted /iop requests and notifications, with failover across Connected-AAs",
+          ],
+        },
         {
           name: "account aggregator integrations",
           lines: [
             "Built the integrations with the Anumati and Sahamati APIs",
             "They now carry 10,000+ consent requests every day, inside RBI rules",
           ],
+        },
+        {
+          name: "wealth-tsp-api",
+          lines: ["Built and deployed wealth-tsp-api, a microservice that fetches users' mutual fund data from MF Central"],
+        },
+        {
+          name: "data pipelines",
+          lines: [
+            "Ingested 3 crore (30M) transactions into Elasticsearch from Parquet files",
+            "Write and run Apache Airflow DAGs every day",
+            "Work closely with Kafka for event streaming between services",
+          ],
+        },
+        {
+          name: "CI/CD",
+          lines: ["Wrote multiple CI/CD pipelines to build, test and deploy our services"],
         },
         {
           name: "services & performance",
@@ -86,7 +114,7 @@ export const site = {
           ],
         },
       ],
-      tags: ["Python", "Go", "Microservices", "REST", "LangGraph", "RAG"],
+      tags: ["Python", "Go", "Kafka", "Elasticsearch", "Airflow", "CI/CD", "Microservices", "LangGraph"],
     },
     {
       hash: "1c1c1p0",
@@ -116,6 +144,10 @@ export const site = {
     when: "2021 – 2025",
     score: "CGPA 8.7",
   },
+  leadership: [
+    { role: "EVM Head", org: "WEAL" },
+    { role: "Organiser", org: "HealthHack" },
+  ],
   research: {
     venue: "ICSIP 2025",
     title: "3D Human Pose Reconstruction",
@@ -123,6 +155,21 @@ export const site = {
   },
 
   projects: [
+    {
+      name: "aa-interop-fiu",
+      title: "AA Interoperability — FIU side",
+      lang: "Go",
+      text: "Sahamati's interoperability ecosystem lets an FIU reach any Account Aggregator through a Connected-AA. I implemented the FIU side: signed, encrypted /iop calls, routing and failover.",
+      tags: ["Sahamati", "ReBIT", "Encryption", "Failover"],
+      href: "https://github.com/Sahamati/Interoperability-Ecosystem/tree/develop/Tech",
+    },
+    {
+      name: "wealth-tsp-api",
+      title: "wealth-tsp-api",
+      lang: "Python",
+      text: "Microservice I built and deployed at IDFC FIRST Bank that fetches users' mutual fund data from MF Central.",
+      tags: ["Microservice", "MF Central", "CI/CD"],
+    },
     {
       name: "chronos",
       title: "Chronos — job scheduler",
@@ -181,24 +228,28 @@ export const site = {
     { id: "test", label: "Testing", color: "red" },
   ],
   stack: [
-    { sym: "Py", name: "Python", group: "lang", used: "Consent services at IDFC, IDFC Coder, every ML project." },
+    { sym: "Py", name: "Python", group: "lang", used: "Consent services, wealth-tsp-api, Airflow DAGs, IDFC Coder, ML projects." },
     { sym: "Go", name: "Go", group: "lang", used: "Consent workflow services at IDFC and the Chronos scheduler." },
     { sym: "Jv", name: "Java", group: "lang", used: "Spring Boot services and low-level design work." },
     { sym: "Sq", name: "SQL", group: "lang", used: "PostgreSQL schemas and query tuning." },
     { sym: "Fl", name: "Flask", group: "backend", used: "Stock prediction and spam alert backends." },
     { sym: "Sb", name: "Spring Boot", group: "backend", used: "Java REST services." },
-    { sym: "Rs", name: "REST APIs", group: "backend", used: "Anumati, Sahamati and Zoho CRM integrations." },
+    { sym: "Rs", name: "REST APIs", group: "backend", used: "Anumati, Sahamati, MF Central and Zoho CRM integrations." },
     { sym: "Ms", name: "Microservices", group: "backend", used: "The consent platform at IDFC." },
     { sym: "Jw", name: "OAuth / JWT", group: "backend", used: "Auth in Chronos and bank integrations." },
     { sym: "Pg", name: "PostgreSQL", group: "data", used: "Chronos job store and run history." },
     { sym: "Mg", name: "MongoDB", group: "data", used: "Spam alert system storage." },
     { sym: "Rd", name: "Redis", group: "data", used: "Caching and fast lookups." },
-    { sym: "Sp", name: "Apache Spark", group: "data", used: "ETL and data processing pipelines." },
+    { sym: "Es", name: "Elasticsearch", group: "data", used: "30M transactions ingested from Parquet files at IDFC." },
+    { sym: "Kf", name: "Kafka", group: "data", used: "Event streaming between services at IDFC." },
+    { sym: "Af", name: "Airflow", group: "data", used: "DAGs I write and run every day at IDFC." },
+    { sym: "Pq", name: "Parquet", group: "data", used: "Source files for the 30M-transaction Elasticsearch load." },
     { sym: "Lg", name: "LangGraph", group: "ai", used: "Agent flows in IDFC Coder." },
     { sym: "Rg", name: "RAG", group: "ai", used: "Retrieval over internal docs in IDFC Coder." },
     { sym: "Pt", name: "PyTorch", group: "ai", used: "GCN and GIN models for 3D pose research." },
     { sym: "Aw", name: "AWS", group: "ops", used: "EC2, S3, Lambda and Athena." },
     { sym: "Dk", name: "Docker", group: "ops", used: "Chronos and service containers." },
+    { sym: "Ci", name: "CI/CD", group: "ops", used: "Multiple build, test and deploy pipelines at IDFC." },
     { sym: "Jk", name: "Jenkins", group: "ops", used: "CI/CD pipelines." },
     { sym: "Gf", name: "Grafana", group: "ops", used: "Service monitoring and alerts." },
     { sym: "Se", name: "Selenium", group: "test", used: "Regression suite at ICICI Prudential." },

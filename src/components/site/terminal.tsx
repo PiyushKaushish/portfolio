@@ -31,7 +31,7 @@ function run(raw: string): { out: Line[]; clear?: boolean; after?: () => void; a
           { t: "available commands:", tone: "ink" },
           { t: "  whoami        who is this guy" },
           { t: "  neofetch      system info, but it's me" },
-          { t: "  curl /consents   send a request through my stack" },
+          { t: "  curl /iop/Consent   send an interop consent request" },
           { t: "  ls projects   things I've built" },
           { t: "  stack         tools I use" },
           { t: "  resume        open my resume" },
@@ -58,16 +58,16 @@ function run(raw: string): { out: Line[]; clear?: boolean; after?: () => void; a
           { t: `company  IDFC FIRST Bank`, tone: "ink" },
           { t: `langs    Python, Go, Java, SQL`, tone: "ink" },
           { t: `shell    zsh + way too many aliases`, tone: "ink" },
-          { t: `uptime   1+ year in production`, tone: "ink" },
+          { t: `data     Kafka, Airflow, Elasticsearch`, tone: "ink" },
           { t: `edu      B.Tech CSE · PES University`, tone: "ink" },
         ] as Line[],
       };
     case "curl":
       return {
         out: [
-          { t: `> POST ${arg || "/consents"} HTTP/1.1`, tone: "mute" },
-          { t: "< HTTP/1.1 201 Created  (41 ms)", tone: "green" },
-          { t: '{ "consent_id": "cn_7f3a", "status": "ACTIVE" }', tone: "ink" },
+          { t: `> POST ${arg || "/iop/Consent"} HTTP/1.1  (signed, encrypted envelope)`, tone: "mute" },
+          { t: "< 200 OK via connected-aa-1", tone: "green" },
+          { t: '< /iop/Consent/Notification { "status": "ACTIVE" }', tone: "ink" },
           { t: "watch it travel below → ./requests", tone: "orange" },
         ],
         after: () => {

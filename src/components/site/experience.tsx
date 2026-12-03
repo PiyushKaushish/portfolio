@@ -73,7 +73,7 @@ export function Experience() {
           index="01"
           kicker="experience"
           title="git log --career"
-          text="Backend work for a bank, where a dropped request means a stuck loan. Click a commit to see the diff."
+          text="Backend and data work for a bank: consent flows, interoperability, pipelines and deploys. Click a commit to see the diff."
         />
 
         <div className="mb-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -91,7 +91,7 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <div className="mb-3 flex items-baseline justify-between">
               <h3 className="text-[22px] font-bold">Education</h3>
@@ -116,6 +116,20 @@ export function Experience() {
               <p className="text-orange">- published: {r.venue}</p>
               <p className="mt-1 font-sans text-[19px] font-semibold text-ink">{r.title}</p>
               <p className="mt-1 font-sans text-[14.5px] text-mute">{r.text}</p>
+            </div>
+          </div>
+          <div className="md:col-span-2 lg:col-span-1">
+            <div className="mb-3 flex items-baseline justify-between">
+              <h3 className="text-[22px] font-bold">Clubs &amp; leadership</h3>
+              <span className="font-mono text-[12px] text-faint">$ ls ~/clubs</span>
+            </div>
+            <div className="panel border-l-2 border-l-purple p-5 font-mono text-[13px]">
+              {site.leadership.map((l, i) => (
+                <div key={l.org} className={i > 0 ? "mt-4" : ""}>
+                  <p className="text-purple">- club: {l.org}</p>
+                  <p className="mt-1 font-sans text-[19px] font-semibold text-ink">{l.role}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

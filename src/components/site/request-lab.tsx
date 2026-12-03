@@ -7,13 +7,14 @@ import { useGame, useOn } from "@/components/site/game";
 import { cn } from "@/lib/utils";
 
 type StageState = "idle" | "active" | "ok" | "retry" | "fail";
+// The FIU side of Sahamati AA Interoperability: reach a Customer-AA through a Connected-AA.
 const STAGES = [
-  { name: "Client", sub: "bank app", ms: 4 },
-  { name: "API gateway", sub: "auth · rate limit", ms: 6 },
-  { name: "Consent service", sub: "Go", ms: 14 },
-  { name: "Orchestrator", sub: "Python", ms: 9 },
-  { name: "AA network", sub: "Sahamati", ms: 38 },
-  { name: "Store", sub: "PostgreSQL", ms: 5 },
+  { name: "FIU app", sub: "consent request", ms: 4 },
+  { name: "IOP envelope", sub: "sign + encrypt", ms: 9 },
+  { name: "Connected-AA", sub: "picks the route", ms: 31 },
+  { name: "Customer-AA", sub: "not directly linked", ms: 46 },
+  { name: "Notification", sub: "/iop/Consent/Notification", ms: 12 },
+  { name: "Verify & store", sub: "signatures, decrypt", ms: 6 },
 ];
 type Log = { t: string; tone: "mute" | "green" | "orange" | "red" | "blue" };
 
@@ -23,10 +24,11 @@ export function RequestLab() {
   const { unlock } = useGame();
   const [states, setStates] = useState<StageState[]>(STAGES.map(() => "idle"));
   const [pos, setPos] = useState(0);
-  const [status, setStatus] = useState<"idle" | "in flight" | "201 Created" | "recovering">("idle");
+  const [status, setStatus] = useState<"idle" | "in flight" | "ACTIVE" | "recovering">("idle");
   const [inject, setInject] = useState(false);
   const [logs, setLogs] = useState<Log[]>([{ t: "$ waiting for a request…", tone: "mute" }]);
   const [run, setRun] = useState(41);
+  const [route, setRoute] = useState(1);
   const busy = useRef(false);
   const logBox = useRef<HTMLDivElement>(null);
 
@@ -44,34 +46,34 @@ export function RequestLab() {
     setRun(n);
     setStates(STAGES.map(() => "idle"));
     setStatus("in flight");
+    setRoute(1);
     setLogs([]);
-    log(`req #${n}  POST /v2/consents  ${fail ? "(bank API will time out)" : ""}`, "blue");
+    log(`req #${n}  POST /iop/Consent  correlationId=c-${n}a7  ${fail ? "(connected-aa-1 will fail)" : ""}`, "blue");
     let total = 0;
     for (let i = 0; i < STAGES.length; i++) {
       setPos(i);
       setStage(i, "active");
       await sleep(420);
-      if (i === 4 && fail) {
-        for (let attempt = 1; attempt <= 2; attempt++) {
-          setStage(i, "retry");
-          setStatus("recovering");
-          log(`aa-network  timeout after 3000ms (attempt ${attempt})`, "red");
-          const backoff = 200 * 2 ** (attempt - 1);
-          log(`orchestrator  retry in ${backoff}ms with backoff + same idempotency key`, "orange");
-          await sleep(650);
-          setStage(i, "active");
-          await sleep(350);
-        }
-        log("aa-network  ack on attempt 3, no duplicate consent created", "green");
-        total += 3000 * 2 + 600;
+      if (i === 2 && fail) {
+        setStage(i, "retry");
+        setStatus("recovering");
+        log("connected-aa-1  400 InvalidRoute  (error from the Connected-AA itself)", "red");
+        await sleep(600);
+        log("fiu  try next eligible route: connected-aa-2", "orange");
+        log("fiu  new envelope txnid, same payload + correlationId", "orange");
+        setRoute(2);
+        setStage(i, "active");
+        await sleep(600);
+        total += 220;
       }
       total += STAGES[i].ms;
       setStage(i, "ok");
-      log(`${STAGES[i].name.toLowerCase().padEnd(16)} ok  ${STAGES[i].ms}ms`, "mute");
+      const label = i === 2 ? `connected-aa-${fail ? 2 : 1}` : STAGES[i].name.toLowerCase();
+      log(`${label.padEnd(16)} ok  ${STAGES[i].ms}ms`, "mute");
     }
     setPos(STAGES.length - 1);
-    setStatus("201 Created");
-    log(`201 Created  consent_id=cn_${Math.random().toString(16).slice(2, 6)}  total ${total}ms`, "green");
+    setStatus("ACTIVE");
+    log(`consent ACTIVE  via connected-aa-${fail ? 2 : 1}  total ${total}ms  ·  nothing logged in plain text`, "green");
     unlock("request");
     if (fail) unlock("recovered");
     busy.current = false;
@@ -90,14 +92,14 @@ export function RequestLab() {
           index="02"
           kicker="requests"
           color="blue"
-          title="Send a request. Watch it land."
-          text="This is the kind of path I build every day: retries, idempotency keys and clear logs, so a timeout never turns into a lost or doubled consent. Try breaking it."
+          title="Reach any AA, connected or not."
+          text="I built the FIU side of Sahamati's AA Interoperability. A bank can now ask for consent from a customer whose Account Aggregator it isn't connected to: the request goes signed and encrypted through a Connected-AA, and if that route fails, the next one takes over. Try breaking it."
         />
 
         <div className="mb-5 flex flex-wrap items-center justify-end gap-4">
           <label className="flex cursor-pointer items-center gap-2.5 text-[15px] text-mute">
             <input type="checkbox" checked={inject} onChange={(e) => setInject(e.target.checked)} className="size-4 accent-[#f47a7a]" />
-            Make the bank API time out
+            Make the first Connected-AA fail
           </label>
           <button
             type="button"
@@ -111,16 +113,16 @@ export function RequestLab() {
         <div className="panel p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[12.5px] text-mute">
             <span>
-              req <span className="text-ink">#{run}</span> · POST <span className="text-ink">/v2/consents</span> · region{" "}
-              <span className="text-ink">ap-south-1</span>
+              req <span className="text-ink">#{run}</span> · POST <span className="text-ink">/iop/Consent</span> · route{" "}
+              <span className="text-ink">connected-aa-{route}</span>
             </span>
             <span
               className={cn(
                 "flex items-center gap-2",
-                status === "201 Created" ? "text-green" : status === "recovering" ? "text-orange" : status === "in flight" ? "text-blue" : "text-faint",
+                status === "ACTIVE" ? "text-green" : status === "recovering" ? "text-orange" : status === "in flight" ? "text-blue" : "text-faint",
               )}
             >
-              <span className={cn("size-1.5 rounded-full bg-current", status !== "idle" && status !== "201 Created" && "animate-pulse")} /> {status}
+              <span className={cn("size-1.5 rounded-full bg-current", status !== "idle" && status !== "ACTIVE" && "animate-pulse")} /> {status}
             </span>
           </div>
 
@@ -170,8 +172,11 @@ export function RequestLab() {
                   </span>
                   0{i + 1}
                 </span>
-                <span className="mt-3 block text-[15px] font-semibold leading-tight">{s.name}</span>
-                <span className="font-mono text-[11.5px] text-faint">
+                <span className="mt-3 block text-[15px] font-semibold leading-tight">
+                  {s.name}
+                  {i === 2 && <span className="text-faint"> {route}</span>}
+                </span>
+                <span className="block truncate font-mono text-[11.5px] text-faint">
                   {states[i] === "idle" ? s.sub : states[i] === "retry" ? "retrying…" : states[i] === "active" ? "working…" : `${s.ms}ms`}
                 </span>
               </li>

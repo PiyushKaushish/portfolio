@@ -22,8 +22,8 @@ export function CommandPalette() {
   const cmds = useMemo<Cmd[]>(
     () => [
       ...SECTIONS.map((s, n) => ({ group: "Go to" as const, label: s.label[0].toUpperCase() + s.label.slice(1), hint: `0${n}`, run: () => go(s.id) })),
-      { group: "Actions", label: "Send a request", hint: "200", run: () => go("requests", () => emit("lab:send")) },
-      { group: "Actions", label: "Send a request that times out (and recovers)", hint: "retry", run: () => go("requests", () => emit("lab:fail")) },
+      { group: "Actions", label: "Send an interop consent request", hint: "iop", run: () => go("requests", () => emit("lab:send")) },
+      { group: "Actions", label: "Make a Connected-AA fail (and fail over)", hint: "failover", run: () => go("requests", () => emit("lab:fail")) },
       { group: "Actions", label: "Release the chaos monkey on the queue", hint: "chaos", run: () => go("queue", () => emit("queue:chaos")) },
       { group: "Actions", label: "Flood the job queue", hint: "load", run: () => go("queue", () => emit("queue:flood")) },
       { group: "Actions", label: "Run whoami", hint: "term", run: () => go("top", () => emit("term:run", "whoami")) },
