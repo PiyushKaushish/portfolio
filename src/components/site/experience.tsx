@@ -128,6 +128,7 @@ export function Experience() {
                 <div key={l.org} className={i > 0 ? "mt-4" : ""}>
                   <p className="text-purple">- club: {l.org}</p>
                   <p className="mt-1 font-sans text-[19px] font-semibold text-ink">{l.role}</p>
+                  <p className="mt-1 font-sans text-[14.5px] text-mute">{l.text}</p>
                 </div>
               ))}
             </div>

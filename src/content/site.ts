@@ -26,7 +26,7 @@ export const site = {
     { k: "db", v: "postgres · mongo · redis", s: "ok" },
     { k: "es", v: "elasticsearch · 30M docs indexed", s: "ok" },
     { k: "kfk", v: "kafka consumers in sync", s: "ok" },
-    { k: "llm", v: "IDFC Coder warming up", s: "ok", tone: "green" },
+    { k: "llm", v: "AI assistant warming up", s: "ok", tone: "green" },
     { k: "net", v: "github · linkedin · email", s: "up", tone: "green" },
     { k: "boot", v: "handing over to visitor@prod", s: "", tone: "orange" },
   ],
@@ -77,8 +77,8 @@ export const site = {
           ],
         },
         {
-          name: "wealth-tsp-api",
-          lines: ["Built and deployed wealth-tsp-api, a microservice that fetches users' mutual fund data from MF Central"],
+          name: "mutual fund data service",
+          lines: ["Built and deployed a Go microservice that fetches users' mutual fund data from MF Central"],
         },
         {
           name: "data pipelines",
@@ -109,7 +109,7 @@ export const site = {
         {
           name: "AI tooling",
           lines: [
-            "Building IDFC Coder with LangChain, LangGraph and RAG",
+            "Building an internal AI assistant with LangChain, LangGraph and RAG",
             "Engineers ask about code and infrastructure in plain English",
           ],
         },
@@ -145,8 +145,11 @@ export const site = {
     score: "CGPA 8.7",
   },
   leadership: [
-    { role: "EVM Head", org: "WEAL" },
-    { role: "Organiser", org: "HealthHack" },
+    {
+      role: "Event Management Head",
+      org: "WEAL",
+      text: "Health club at PES University, 3rd year. Organised HealthHack, the club's hackathon.",
+    },
   ],
   research: {
     venue: "ICSIP 2025",
@@ -164,11 +167,11 @@ export const site = {
       href: "https://github.com/Sahamati/Interoperability-Ecosystem/tree/develop/Tech",
     },
     {
-      name: "wealth-tsp-api",
-      title: "wealth-tsp-api",
-      lang: "Python",
-      text: "Microservice I built and deployed at IDFC FIRST Bank that fetches users' mutual fund data from MF Central.",
-      tags: ["Microservice", "MF Central", "CI/CD"],
+      name: "mf-data-service",
+      title: "Mutual fund data microservice",
+      lang: "Go",
+      text: "Go microservice I built and deployed at IDFC FIRST Bank that fetches users' mutual fund data from MF Central.",
+      tags: ["Go", "MF Central", "CI/CD"],
     },
     {
       name: "chronos",
@@ -186,8 +189,8 @@ export const site = {
       tags: ["PyTorch", "YOLOv8", "GNN"],
     },
     {
-      name: "idfc-coder",
-      title: "IDFC Coder",
+      name: "ai-assistant",
+      title: "AI engineering assistant",
       lang: "Python",
       text: "AI assistant for engineers at the bank, built with LangChain, LangGraph and RAG.",
       tags: ["LangGraph", "RAG", "LLMs"],
@@ -228,8 +231,8 @@ export const site = {
     { id: "test", label: "Testing", color: "red" },
   ],
   stack: [
-    { sym: "Py", name: "Python", group: "lang", used: "Consent services, wealth-tsp-api, Airflow DAGs, IDFC Coder, ML projects." },
-    { sym: "Go", name: "Go", group: "lang", used: "Consent workflow services at IDFC and the Chronos scheduler." },
+    { sym: "Py", name: "Python", group: "lang", used: "Consent services, Airflow DAGs, the AI assistant, ML projects." },
+    { sym: "Go", name: "Go", group: "lang", used: "AA interop (FIU side), the mutual fund data service, consent services and Chronos." },
     { sym: "Jv", name: "Java", group: "lang", used: "Spring Boot services and low-level design work." },
     { sym: "Sq", name: "SQL", group: "lang", used: "PostgreSQL schemas and query tuning." },
     { sym: "Fl", name: "Flask", group: "backend", used: "Stock prediction and spam alert backends." },
@@ -242,10 +245,10 @@ export const site = {
     { sym: "Rd", name: "Redis", group: "data", used: "Caching and fast lookups." },
     { sym: "Es", name: "Elasticsearch", group: "data", used: "30M transactions ingested from Parquet files at IDFC." },
     { sym: "Kf", name: "Kafka", group: "data", used: "Event streaming between services at IDFC." },
-    { sym: "Af", name: "Airflow", group: "data", used: "DAGs I write and run every day at IDFC." },
+    { sym: "Af", name: "Airflow", group: "data", used: "Python DAGs I write and run every day at IDFC." },
     { sym: "Pq", name: "Parquet", group: "data", used: "Source files for the 30M-transaction Elasticsearch load." },
-    { sym: "Lg", name: "LangGraph", group: "ai", used: "Agent flows in IDFC Coder." },
-    { sym: "Rg", name: "RAG", group: "ai", used: "Retrieval over internal docs in IDFC Coder." },
+    { sym: "Lg", name: "LangGraph", group: "ai", used: "Agent flows in the internal AI assistant." },
+    { sym: "Rg", name: "RAG", group: "ai", used: "Retrieval over internal docs in the AI assistant." },
     { sym: "Pt", name: "PyTorch", group: "ai", used: "GCN and GIN models for 3D pose research." },
     { sym: "Aw", name: "AWS", group: "ops", used: "EC2, S3, Lambda and Athena." },
     { sym: "Dk", name: "Docker", group: "ops", used: "Chronos and service containers." },
