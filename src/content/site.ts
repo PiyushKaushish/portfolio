@@ -24,7 +24,7 @@ export const site = {
     { k: "py", v: "python3 · 12 venvs, 0 conflicts", s: "ok" },
     { k: "api", v: "consent-service listening :8080", s: "ok" },
     { k: "db", v: "postgres · mongo · redis", s: "ok" },
-    { k: "es", v: "elasticsearch · 30M docs indexed", s: "ok" },
+    { k: "es", v: "elasticsearch · 30M docs a day", s: "ok" },
     { k: "kfk", v: "kafka consumers in sync", s: "ok" },
     { k: "llm", v: "AI assistant warming up", s: "ok", tone: "green" },
     { k: "net", v: "github · linkedin · email", s: "up", tone: "green" },
@@ -36,7 +36,7 @@ export const site = {
       { t: "$ ssh visitor@piyush.dev", tone: "ink" },
       { t: "connected. backend engineer @ IDFC FIRST Bank", tone: "mute" },
       { t: "✓ 10,000+ consent requests a day through my AA integrations", tone: "green" },
-      { t: "✓ 30M transactions indexed into Elasticsearch", tone: "green" },
+      { t: "✓ 30M transactions a day into Elasticsearch", tone: "green" },
       { t: "✓ FIU side of Sahamati AA interoperability: live", tone: "green" },
       { t: "type 'help', press Ctrl+K, or click a bot.", tone: "orange" },
     ],
@@ -45,7 +45,7 @@ export const site = {
 
   stats: [
     { value: "10,000+", label: "consent requests a day through my integrations", color: "green" },
-    { value: "30M", label: "transactions (3 crore) ingested into Elasticsearch", color: "blue" },
+    { value: "30M / day", label: "transactions (3 crore) ingested into Elasticsearch daily", color: "blue" },
     { value: "35%", label: "less end-to-end consent processing time", color: "purple" },
     { value: "+18%", label: "3D pose accuracy in my published research", color: "orange" },
   ],
@@ -83,7 +83,7 @@ export const site = {
         {
           name: "data pipelines",
           lines: [
-            "Ingested 3 crore (30M) transactions into Elasticsearch from Parquet files",
+            "Ingest 3 crore (30M) transactions into Elasticsearch every day from Parquet files",
             "Write and run Apache Airflow DAGs every day",
             "Work closely with Kafka for event streaming between services",
           ],
@@ -243,10 +243,10 @@ export const site = {
     { sym: "Pg", name: "PostgreSQL", group: "data", used: "Chronos job store and run history." },
     { sym: "Mg", name: "MongoDB", group: "data", used: "Spam alert system storage." },
     { sym: "Rd", name: "Redis", group: "data", used: "Caching and fast lookups." },
-    { sym: "Es", name: "Elasticsearch", group: "data", used: "30M transactions ingested from Parquet files at IDFC." },
+    { sym: "Es", name: "Elasticsearch", group: "data", used: "30M transactions ingested every day from Parquet files at IDFC." },
     { sym: "Kf", name: "Kafka", group: "data", used: "Event streaming between services at IDFC." },
     { sym: "Af", name: "Airflow", group: "data", used: "Python DAGs I write and run every day at IDFC." },
-    { sym: "Pq", name: "Parquet", group: "data", used: "Source files for the 30M-transaction Elasticsearch load." },
+    { sym: "Pq", name: "Parquet", group: "data", used: "Source files for the daily 30M-transaction Elasticsearch load." },
     { sym: "Lg", name: "LangGraph", group: "ai", used: "Agent flows in the internal AI assistant." },
     { sym: "Rg", name: "RAG", group: "ai", used: "Retrieval over internal docs in the AI assistant." },
     { sym: "Pt", name: "PyTorch", group: "ai", used: "GCN and GIN models for 3D pose research." },
