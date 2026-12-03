@@ -171,14 +171,14 @@ export const site = {
       title: "Mutual fund data microservice",
       lang: "Go",
       text: "Go microservice I built and deployed at IDFC FIRST Bank that fetches users' mutual fund data from MF Central.",
-      tags: ["Go", "MF Central", "CI/CD"],
+      tags: ["MF Central", "Microservice", "CI/CD"],
     },
     {
       name: "chronos",
       title: "Chronos — job scheduler",
       lang: "Go",
       text: "Distributed scheduler for one-time and cron jobs. Worker pool, retries, run history, JWT auth, PostgreSQL.",
-      tags: ["Go", "Gin", "PostgreSQL", "Docker"],
+      tags: ["Gin", "PostgreSQL", "Docker"],
       href: "https://github.com/PiyushKaushish/Chronos",
     },
     {
