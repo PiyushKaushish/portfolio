@@ -14,7 +14,7 @@ export const site = {
   email: "piyushkaushish7@gmail.com",
   links: {
     github: { url: "https://github.com/PiyushKaushish", label: "PiyushKaushish" },
-    linkedin: { url: "https://linkedin.com/in/piyushkaushish", label: "/in/piyushkaushish" },
+    linkedin: { url: "https://www.linkedin.com/in/piyush-kaushish-466bb0262", label: "/in/piyush-kaushish" },
     resume: "/resume.pdf",
   },
   marquee: ["Python", "Go", "Kafka", "Elasticsearch", "Airflow", "Microservices", "REST APIs", "LangGraph"],
