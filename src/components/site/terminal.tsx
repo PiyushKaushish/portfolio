@@ -78,7 +78,7 @@ function run(raw: string): { out: Line[]; clear?: boolean; after?: () => void; a
     case "ls":
       return {
         out: [
-          ...site.projects.map((p) => ({ t: `drwxr-xr-x  ${p.name.padEnd(14)} ${p.lang}`, tone: "blue" as Tone })),
+          ...site.projects.map((p) => ({ t: `drwxr-xr-x  ${p.name.padEnd(16)} ${p.lang.padEnd(7)} ${"work" in p && p.work ? "@ IDFC" : "personal"}`, tone: ("work" in p && p.work ? "green" : "blue") as Tone })),
           { t: "scroll to ./projects for details", tone: "mute" },
         ],
       };

@@ -160,17 +160,19 @@ export const site = {
   projects: [
     {
       name: "aa-interop-fiu",
+      work: true,
       title: "AA Interoperability — FIU side",
       lang: "Go",
-      text: "Sahamati's interoperability ecosystem lets an FIU reach any Account Aggregator through a Connected-AA. I implemented the FIU side: signed, encrypted /iop calls, routing and failover.",
+      text: "Sahamati's interoperability ecosystem lets an FIU reach any Account Aggregator through a Connected-AA. I implemented the FIU side for IDFC FIRST Bank: signed, encrypted /iop calls, routing and failover. Live in production.",
       tags: ["Sahamati", "ReBIT", "Encryption", "Failover"],
       href: "https://github.com/Sahamati/Interoperability-Ecosystem/tree/develop/Tech",
     },
     {
       name: "mf-data-service",
+      work: true,
       title: "Mutual fund data microservice",
       lang: "Go",
-      text: "Go microservice I built and deployed at IDFC FIRST Bank that fetches users' mutual fund data from MF Central.",
+      text: "Go microservice I built and deployed that fetches users' mutual fund data from MF Central.",
       tags: ["MF Central", "Microservice", "CI/CD"],
     },
     {
@@ -190,9 +192,10 @@ export const site = {
     },
     {
       name: "ai-assistant",
+      work: true,
       title: "AI engineering assistant",
       lang: "Python",
-      text: "AI assistant for engineers at the bank, built with LangChain, LangGraph and RAG.",
+      text: "Internal AI assistant for engineers, built with LangChain, LangGraph and RAG. Engineers ask about code and infrastructure in plain English.",
       tags: ["LangGraph", "RAG", "LLMs"],
     },
     {
